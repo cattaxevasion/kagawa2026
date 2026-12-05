@@ -22,6 +22,38 @@ const fmtClock = t => { const m = toMin(t); return m >= 1440 ? `${String(Math.fl
 const fmtDur = m => m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}` : `${m}분`;
 const weekday = date => WD[new Date(`${date}T12:00:00+09:00`).getUTCDay()];
 const gmaps = (q, walk) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=${walk ? 'walking' : 'driving'}`;
+const gplace = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const groute = (pts, walk) => {
+  const [o, ...rest] = pts, d = rest.pop(), w = rest;
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}`
+    + (w.length ? `&waypoints=${w.map(encodeURIComponent).join('%7C')}` : '') + `&travelmode=${walk ? 'walking' : 'driving'}`;
+};
+
+// 하루 동선을 차/도보 구간으로 나누고, 모바일 웹 한도(경유지 3개)에 맞춰 잘라서 구글 지도 경로 링크로 만든다
+function dayRouteLinks(day, places) {
+  const chains = [];
+  let prev = day.startPlace || null, cur = null;
+  day.stops.forEach(s => {
+    if (!prev || s.place === prev) { prev = s.place; return; }
+    const walk = !!s.walk;
+    if (!cur || cur.walk !== walk) { cur = { walk, pts: [prev] }; chains.push(cur); }
+    cur.pts.push(s.place);
+    if (s.kind === 'stay') cur = null;  // 숙소에 들르면 구간을 끊는다
+    prev = s.place;
+  });
+  const links = [];
+  chains.forEach(c => {
+    for (let i = 0; i < c.pts.length - 1; i += 4) {
+      const seg = c.pts.slice(i, i + 5);
+      const name = id => places[id].ko.split(' · ')[0];
+      const from = name(seg[0]), to = name(seg[seg.length - 1]);
+      const loop = from === to && seg.length === 3;
+      links.push({ walk: c.walk, from, to: loop ? `${name(seg[1])} → ${to}` : to, n: loop ? 0 : seg.length - 2,
+        href: groute(seg.map(id => places[id].navq || places[id].ja), c.walk) });
+    }
+  });
+  return links;
+}
 const amaps = (q, walk) => `https://maps.apple.com/?daddr=${encodeURIComponent(q)}&dirflg=${walk ? 'w' : 'd'}`;
 
 // 일본 시간 기준 "지금" (테스트: ?now=2026-12-19T12:55)
@@ -198,6 +230,8 @@ function renderTimeline(data, routes) {
       <div class="lbl">DAY ${day.id.slice(1)} · ${esc(day.dateLabel)}</div>
       <h2>${esc(day.title)}</h2>
       <div class="meta"><span>🍜 우동 ${u}곳</span><span>🚗 약 ${km}km</span><span>📍 ${day.stops.filter(s => s.kind !== 'move').length}곳</span></div>
+      <div class="day-links"><span class="dl-title">구글 지도로 경로 보기</span>${dayRouteLinks(day, P).map((l, i) =>
+        `<a href="${l.href}" target="_blank" rel="noopener">${l.walk ? '🚶' : '🚗'} ${esc(l.from)} → ${esc(l.to)}${l.n ? ` <small>경유 ${l.n}</small>` : ''}</a>`).join('')}</div>
     </header>`;
     day.stops.forEach((s, idx) => {
       const p = P[s.place];
@@ -244,6 +278,7 @@ function renderTimeline(data, routes) {
           ${s.tide && data.tide ? `<div class="tide"><h4>🌊 ${esc(data.tide.date.slice(5).replace('-', '/'))} 물때 (${esc(data.tide.ref)})</h4>${tideSVG(data.tide)}<p class="cap">간조·만조·일몰 시각은 실제 값, 곡선은 그 사이를 이은 추정치예요.</p></div>` : ''}
           <div class="actions">
             <a class="btn primary" href="${gmaps(p.navq || p.ja, s.walk)}" target="_blank" rel="noopener">🧭 길찾기</a>
+            <a class="btn" href="${gplace(p.navq || p.ja)}" target="_blank" rel="noopener">🗺️ 구글 지도</a>
             <a class="btn" href="${amaps(p.navq || p.ja, s.walk)}" target="_blank" rel="noopener"> Apple 지도</a>
             <button class="btn" data-show="${day.id}:${idx}">📍 지도에서 보기</button>
           </div>

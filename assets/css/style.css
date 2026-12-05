@@ -279,6 +279,12 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.25; margin: 0; }
 .day-head h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); margin: 4px 0 8px; }
 .day-head .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: .8rem; }
 .day-head .meta span { padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.16); }
+.day-links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.2); }
+.day-links .dl-title { width: 100%; font-size: .72rem; letter-spacing: .06em; opacity: .8; }
+.day-links a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 99px; font-size: .8rem; font-weight: 700;
+  text-decoration: none; color: var(--ink); background: rgba(255,255,255,.92); transition: transform .15s, background .2s; }
+.day-links a:hover { background: #fff; transform: translateY(-1px); }
+.day-links a small { font-weight: 500; color: var(--ink-3); font-size: .7rem; }
 
 /* stops */
 .stop { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
