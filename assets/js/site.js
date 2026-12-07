@@ -87,9 +87,16 @@ function hoursText(stop) {
 }
 
 // ---------- 히어로 ----------
+// 그릇 일러스트: 평면 아이콘 스타일의 가케우동 (굵은 면 + 맑은 국물 + 파·가마보코·새우튀김)
 function bowlSVG() {
+  // 면 한 가닥 = 테두리 → 몸통 순서로 겹친 굵은 선 (광택 없이 무광)
+  const noodle = d => `
+      <path d="${d}" stroke="#d8bd84" stroke-width="11"/>
+      <path d="${d}" stroke="#f8eed3" stroke-width="8"/>`;
+  const negi = (x, y, r = 4.4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7db446"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#e6f3c8"/>`;
   return `
   <svg viewBox="0 0 300 270" aria-hidden="true">
+    <defs><clipPath id="brothClip"><ellipse cx="150" cy="152" rx="113" ry="20.5"/></clipPath></defs>
     <g class="steam" transform="translate(0 4)">
       <path d="M115 112 q-12 -16 0 -32 q12 -16 0 -32"/>
       <path d="M150 104 q-12 -16 0 -32 q12 -16 0 -32"/>
@@ -102,23 +109,53 @@ function bowlSVG() {
       <path d="M62 214 a18 18 0 0 1 36 0 a18 18 0 0 1 36 0 a18 18 0 0 1 36 0 a18 18 0 0 1 36 0 a18 18 0 0 1 36 0"/>
     </g>
     <rect x="112" y="238" width="76" height="12" rx="4" fill="#1a2846"/>
-    <ellipse cx="150" cy="146" rx="126" ry="24" fill="#e7c88d"/>
-    <ellipse cx="150" cy="148" rx="114" ry="18" fill="#d9aa5f"/>
-    <g fill="none" stroke="#f6e7c1" stroke-width="7" stroke-linecap="round">
-      <path d="M62 148 q30 -12 60 0 t60 0 t50 -2"/>
-      <path d="M74 156 q26 -10 52 0 t52 0 t40 -2"/>
-      <path d="M90 141 q24 -9 48 0 t48 0"/>
+    <!-- 입구: 테두리 → 안쪽 벽 → 국물 -->
+    <ellipse cx="150" cy="146" rx="126" ry="29" fill="#34508a"/>
+    <ellipse cx="150" cy="146" rx="124" ry="27.5" fill="none" stroke="#5878b4" stroke-width="2.5"/>
+    <ellipse cx="150" cy="148" rx="119" ry="25" fill="#15213b"/>
+    <ellipse cx="150" cy="152" rx="113" ry="20.5" fill="#c98d3e"/>
+    <g clip-path="url(#brothClip)">
+      <ellipse cx="150" cy="158" rx="104" ry="16" fill="#d9a352"/>
+      <ellipse cx="148" cy="154" rx="24" ry="5" fill="#a8732c" opacity=".5"/>
+      <g fill="none" stroke-linecap="round">
+        ${noodle('M50 146 q22 -8 44 0 t44 0')}
+        ${noodle('M40 156 q24 -9 48 -1 t48 1 t46 -3 t40 2')}
+        ${noodle('M166 142 q20 -7 40 0 t40 2')}
+        ${noodle('M60 166 q24 6 48 1 t50 -1 t46 -4 t40 0')}
+        ${noodle('M150 152 q18 -6 34 0 t34 1')}
+        ${noodle('M96 172 q30 4 60 0 t54 -3')}
+      </g>
+      <path d="M62 138 q88 -12 176 0" fill="none" stroke="#f0c77d" stroke-width="2" stroke-linecap="round" opacity=".7"/>
     </g>
-    <g fill="#6aa84f"><circle cx="96" cy="150" r="4"/><circle cx="108" cy="146" r="3.5"/><circle cx="196" cy="152" r="4"/><circle cx="210" cy="146" r="3.5"/><circle cx="182" cy="143" r="3"/></g>
-    <g>
-      <path d="M210 142 q22 -6 34 4 q-8 10 -30 8 z" fill="#e8a34a"/>
-      <path d="M240 140 l14 -8 l-4 12 z" fill="#d1452e"/>
+    <!-- 나루토 (소용돌이 어묵) -->
+    <g transform="translate(82 152) rotate(-8)">
+      <ellipse rx="17" ry="11" fill="#fffaf1" stroke="#ecd6bf" stroke-width="1.5"/>
+      <path d="M0 0 c1.5 -1.5 4 -.5 3.6 1.6 c-.5 2.8 -5.6 3.4 -7.6 .6 c-2.4 -3.4 .8 -7.4 5 -7 c5 .5 7.6 5.4 5.4 9.4 c-2.2 4 -9 5 -12.6 1.4" fill="none" stroke="#e8738e" stroke-width="2.6" stroke-linecap="round"/>
     </g>
+    <!-- 텐카스 -->
+    <g fill="#e9bb5c" stroke="#c98a35" stroke-width="1">
+      <circle cx="122" cy="166" r="2.4"/><circle cx="131" cy="170" r="1.8"/><circle cx="182" cy="167" r="2.2"/><circle cx="173" cy="171" r="1.6"/><circle cx="110" cy="142" r="1.8"/><circle cx="196" cy="140" r="2"/>
+    </g>
+    <!-- 송송 썬 파 -->
+    <g>${[[110, 156], [120, 150], [104, 164], [130, 160], [116, 168], [176, 156], [188, 162], [168, 163], [196, 154], [182, 148]].map(([x, y], i) => negi(x, y, i % 3 ? 4.2 : 4.8)).join('')}</g>
+    <!-- 새우튀김 -->
+    <g transform="translate(222 152) rotate(-14)">
+      <path d="M30 -1 l14 -15 l4 6 l-2 9 l2 9 l-4 6 z" fill="#d1452e"/>
+      <path d="M31 -1 h13 M31 -1 l11 -8 M31 -1 l11 8" stroke="#a5301f" stroke-width="1.4" stroke-linecap="round"/>
+      <g fill="#dc9a3c">
+        <ellipse cx="0" cy="0" rx="34" ry="10"/>
+        ${[-26, -16, -6, 4, 14, 24].map(x => `<circle cx="${x}" cy="-8" r="4.6"/><circle cx="${x + 5}" cy="8" r="4.2"/>`).join('')}
+        <circle cx="-33" cy="0" r="6"/>
+      </g>
+      <ellipse cx="-2" cy="-3" rx="26" ry="4" fill="#efbf61"/>
+      <g fill="#b97425"><circle cx="-18" cy="3" r="1.6"/><circle cx="-4" cy="5" r="1.3"/><circle cx="10" cy="2" r="1.6"/><circle cx="20" cy="5" r="1.2"/></g>
+    </g>
+    <!-- 젓가락으로 든 면 -->
     <g class="noodle-lift">
-      <g fill="none" stroke="#f6e7c1" stroke-width="6" stroke-linecap="round">
-        <path d="M142 140 q-6 -22 2 -46 q6 -18 4 -32"/>
-        <path d="M152 142 q-4 -24 4 -48 q4 -16 2 -30"/>
-        <path d="M162 140 q-2 -22 6 -44 q4 -16 0 -30"/>
+      <g fill="none" stroke-linecap="round">
+        ${noodle('M138 152 C128 128 146 110 140 90 C136 76 140 64 146 58 C152 52 160 56 162 68')}
+        ${noodle('M152 154 C146 130 160 112 154 92 C150 78 152 66 156 60 C162 54 170 58 170 72')}
+        ${noodle('M166 151 C160 128 172 110 166 90 C162 76 164 66 168 58')}
       </g>
       <path d="M118 64 L272 18" stroke="#8a5a32" stroke-width="7" stroke-linecap="round"/>
       <path d="M124 76 L278 36" stroke="#a06a3c" stroke-width="7" stroke-linecap="round"/>
