@@ -13,10 +13,12 @@
 | `assets/js/gate.js` | 탑승권 애니메이션 (발권 → 도장 → 절취 → 이륙) |
 | `assets/js/site.js` | 본문 (히어로, 타임라인, 물때, 체크리스트, 팁) |
 | `assets/js/map.js` | Leaflet 지도와 스크롤 연동 |
+| `assets/map-style.json` | 단순화한 지도 스타일 (OpenFreeMap positron 기반) |
 | `assets/js/crypto.js` | 브라우저 쪽 복호화 |
 | `data/trip.enc` | **암호화된 일정 데이터** (공개 레포에 올라가는 건 이것뿐) |
 | `tools/crypt.mjs` | 암호화/복호화 도구 |
 | `tools/routes.py` | 도로 경로 계산 (OSRM) |
+| `tools/map_style.py` | 지도 스타일 생성: 자잘한 요소 제거, 색 맞춤, 한국어 지명 |
 | `private/` | 평문 일정 (`trip.json`, `routes.json`) — **git에 올리지 않음** |
 
 ## 일정 수정하는 법

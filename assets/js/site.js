@@ -334,7 +334,7 @@ function renderChanges(data) {
     <ul class="changelog">${[...data.changelog].reverse().map(c => `<li class="reveal"><time>${esc(c.date)}</time>${esc(c.text)}</li>`).join('')}</ul>`;
   $('foot').innerHTML = `
     <p>마지막 업데이트 ${esc(data.meta.updated)} · 영업시간·휴무는 바뀔 수 있으니 출발 전에 다시 확인하세요</p>
-    <p>지도 © OpenStreetMap contributors · 경로 OSRM</p>
+    <p>지도 © OpenFreeMap · OpenMapTiles · OpenStreetMap contributors · 경로 OSRM</p>
     <button id="lockBtn">🔒 이 기기에서 잠그기</button>`;
 }
 

@@ -248,7 +248,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.25; margin: 0; }
 /* ---------- plan (map + timeline) ---------- */
 .plan { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: start; }
 .plan-map { position: sticky; top: calc(var(--top) + 16px); order: 2; }
-.map-shell { position: relative; height: calc(100vh - var(--top) - 40px); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #e8e4da; }
+.map-shell { position: relative; height: calc(100vh - var(--top) - 40px); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #f4eee2; }
 .map { position: absolute; inset: 0; }
 .map-tools { position: absolute; z-index: 500; top: 12px; left: 12px; display: flex; gap: 6px; }
 .map-tools button, .map-toggle {
@@ -401,8 +401,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.25; margin: 0; }
 .foot button { margin-top: 10px; border: 1px solid var(--line); background: transparent; padding: 6px 14px; border-radius: 99px; cursor: pointer; color: var(--ink-2); }
 
 /* leaflet custom */
-.leaflet-container { font-family: var(--font); background: #e8e4da; }
-.leaflet-tile-pane { filter: saturate(.62) sepia(.2) brightness(1.04) contrast(.94); }
+.leaflet-container { font-family: var(--font); background: #f4eee2; }
 .pin {
   width: 34px; height: 34px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg);
   background: var(--kc, var(--c-move)); box-shadow: 0 4px 10px rgba(0,0,0,.3); display: grid; place-items: center; border: 2.5px solid #fff;

@@ -10,9 +10,10 @@ export function createMap(el, data, routes, { onMarkerClick, pinLabel }) {
     zoomSnap: 0.25, attributionControl: true,
   });
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  // 단순화한 벡터 지도 (OpenFreeMap positron 기반, tools/map_style.py 로 생성)
+  L.maplibreGL({
+    style: new URL('assets/map-style.json', location.href).href,
+    attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
   }).addTo(map);
   map.attributionControl.setPrefix(false);
 
