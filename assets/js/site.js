@@ -89,10 +89,10 @@ function hoursText(stop) {
 // ---------- 히어로 ----------
 // 그릇 일러스트: 평면 아이콘 스타일의 가케우동 (굵은 면 + 맑은 국물 + 파·가마보코·새우튀김)
 function bowlSVG() {
-  // 면 한 가닥 = 테두리 → 몸통 순서로 겹친 굵은 선 (광택 없이 무광)
-  const noodle = d => `
-      <path d="${d}" stroke="#d8bd84" stroke-width="11"/>
-      <path d="${d}" stroke="#f8eed3" stroke-width="8"/>`;
+  // 면 한 가닥 = 외곽선·광택 없는 굵은 선. 겹친 가닥이 구분되도록 색만 살짝 번갈아 쓴다
+  let nIdx = 0;
+  const noodle = (d, tones = ['#fbf2da', '#f1e2bb', '#f7ebcb']) => `<path d="${d}" stroke="${tones[nIdx++ % 3]}" stroke-width="9"/>`;
+  const lifted = ['#fffdf7', '#fbf3df', '#fff9ec'];  // 들어 올린 면은 배경보다 밝게
   const negi = (x, y, r = 4.4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7db446"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#e6f3c8"/>`;
   return `
   <svg viewBox="0 0 300 270" aria-hidden="true">
@@ -152,10 +152,10 @@ function bowlSVG() {
     </g>
     <!-- 젓가락으로 든 면 -->
     <g class="noodle-lift">
-      <g fill="none" stroke-linecap="round">
-        ${noodle('M138 152 C128 128 146 110 140 90 C136 76 140 64 146 58 C152 52 160 56 162 68')}
-        ${noodle('M152 154 C146 130 160 112 154 92 C150 78 152 66 156 60 C162 54 170 58 170 72')}
-        ${noodle('M166 151 C160 128 172 110 166 90 C162 76 164 66 168 58')}
+      <g fill="none" stroke-linecap="round" style="filter: drop-shadow(2px 3px 2.5px rgba(122,82,24,.28))">
+        ${noodle('M138 152 C128 128 146 110 140 90 C136 76 140 64 146 58 C152 52 160 56 162 68', lifted)}
+        ${noodle('M152 154 C146 130 160 112 154 92 C150 78 152 66 156 60 C162 54 170 58 170 72', lifted)}
+        ${noodle('M166 151 C160 128 172 110 166 90 C162 76 164 66 168 58', lifted)}
       </g>
       <path d="M118 64 L272 18" stroke="#8a5a32" stroke-width="7" stroke-linecap="round"/>
       <path d="M124 76 L278 36" stroke="#a06a3c" stroke-width="7" stroke-linecap="round"/>
