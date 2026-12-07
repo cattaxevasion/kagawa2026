@@ -147,7 +147,11 @@ function renderHero(data, routes) {
         <div class="stat"><i>👥</i><b data-count="${m.people}">0</b><span>명</span></div>
       </div>
     </div>
-    <div class="hero-bowl">${bowlSVG()}</div>
+    <div class="hero-bowl">
+      <svg class="hero-ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="ringPath" d="M150 150 m-138 0 a138 138 0 1 1 276 0 a138 138 0 1 1 -276 0"/></defs>
+        <text><textPath href="#ringPath">SANUKI UDON · KAGAWA 2026 · 讃岐うどん巡り · UDON AIR UD008 · TKT ✈ TAK · </textPath></text></svg>
+      ${bowlSVG()}
+    </div>
     <a class="scrollcue" href="#plan">일정 보기</a>`;
   $('bowlTotal').textContent = udon;
 }
@@ -262,8 +266,8 @@ function renderTimeline(data, routes) {
         <div class="rail"><span class="dot">${icon}</span></div>
         <div class="card">
           <div class="card-top"><time>${s.time}${s.until ? `<small>~${s.until}</small>` : ''}</time><span class="kind${s.udon ? ' n' : ''}">${kindLabel}</span></div>
-          <h3 lang="ja">${esc(s.title && s.kind === 'stay' ? `${s.title} · ${p.ja}` : p.ja)}</h3>
-          <p class="ko">${esc(p.ko)}${p.approx ? ' <span class="approx">· 지도 위치는 대략적</span>' : ''}</p>
+          ${s.kind === 'stay' ? `<h3>${esc(s.title)}</h3><p class="ko"><span lang="ja">${esc(p.ja)}</span> · ${esc(p.ko.replace(/^숙소 · /, ''))}` : `<h3 lang="ja">${esc(p.ja)}</h3>
+          <p class="ko">${esc(p.ko)}`}${p.approx ? ' <span class="approx">· 지도 위치는 대략적</span>' : ''}</p>
           ${s.must ? `<p class="must" lang="ja">${esc(s.must)}</p>` : ''}
           ${s.notes?.length ? `<ul class="notes">${s.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
           ${s.tags?.length ? `<div class="badges">${s.tags.map(t => `<span class="badge ${t}">${TAG[t] || esc(t)}</span>`).join('')}</div>` : ''}
@@ -358,7 +362,22 @@ function renderNowNext(data) {
 }
 
 // ---------- 조립 ----------
+function readProgress() {
+  const bar = document.createElement('i');
+  bar.className = 'readbar';
+  $('topbar').appendChild(bar);
+  let ticking = false;
+  const update = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
 export function renderSite(data, routes) {
+  readProgress();
   renderHero(data, routes);
   const order = renderTimeline(data, routes);
   renderPrep(data);

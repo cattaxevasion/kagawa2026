@@ -16,7 +16,9 @@ export function createMap(el, data, routes, { onMarkerClick, pinLabel }) {
   }).addTo(map);
   map.attributionControl.setPrefix(false);
 
-  const pad = mobile ? [24, 24] : [50, 50];
+  const pad = mobile ? [36, 36] : [50, 50];
+  // 왼쪽 위 버튼과 핀 이름표가 가리지 않도록 위쪽 여백을 더 둔다
+  const padOpts = { paddingTopLeft: [pad[0], pad[1] + 40], paddingBottomRight: pad };
   const places = data.places;
   const markers = {};      // place → marker
   const firstRef = {};     // place → {day, idx} 처음 등장
@@ -122,9 +124,9 @@ export function createMap(el, data, routes, { onMarkerClick, pinLabel }) {
       const leg = routes[dayId]?.[idx];
       const p = places[stop.place];
       const opts = { duration: reduce ? 0 : 1.1, animate: !reduce };
-      if (di === 0 && idx === 0) map.flyToBounds(allBounds, { ...opts, padding: pad });
-      else if (leg && leg.dist > 2500) map.flyToBounds(L.latLngBounds(leg.coords), { ...opts, padding: pad, maxZoom: 14 });
-      else if (leg) map.flyToBounds(L.latLngBounds(leg.coords).pad(0.6), { ...opts, padding: pad, maxZoom: 16 });
+      if (di === 0 && idx === 0) map.flyToBounds(allBounds, { ...opts, ...padOpts });
+      else if (leg && leg.dist > 2500) map.flyToBounds(L.latLngBounds(leg.coords), { ...opts, ...padOpts, maxZoom: 14 });
+      else if (leg) map.flyToBounds(L.latLngBounds(leg.coords).pad(0.6), { ...opts, ...padOpts, maxZoom: 16 });
       else map.flyTo([p.lat, p.lng], stop.kind === 'move' ? 12 : 15, opts);
       clearTimeout(drawFallback);
       drawFallback = setTimeout(flush, 1800);
@@ -133,7 +135,7 @@ export function createMap(el, data, routes, { onMarkerClick, pinLabel }) {
 
   function fit(which) {
     const b = which === 'all' ? allBounds : dayBounds[which];
-    map.flyToBounds(b, { padding: pad, duration: reduce ? 0 : 1 });
+    map.flyToBounds(b, { ...padOpts, duration: reduce ? 0 : 1 });
   }
 
   map.fitBounds(allBounds, { padding: pad });
