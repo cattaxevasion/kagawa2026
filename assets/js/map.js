@@ -18,8 +18,8 @@ export function createMap(el, data, routes, { onMarkerClick, pinLabel }) {
   map.attributionControl.setPrefix(false);
 
   const pad = mobile ? [36, 36] : [50, 50];
-  // 왼쪽 위 버튼과 핀 이름표가 가리지 않도록 위쪽 여백을 더 둔다
-  const padOpts = { paddingTopLeft: [pad[0], pad[1] + 40], paddingBottomRight: pad };
+  // 왼쪽 위 버튼 + 핀 이름표(핀 위 약 70px)가 가리지 않도록 위쪽 여백을, 아래 출처·접기 버튼 몫으로 아래 여백을 더 둔다
+  const padOpts = { paddingTopLeft: [pad[0], pad[1] + (mobile ? 64 : 48)], paddingBottomRight: [pad[0], pad[1] + (mobile ? 22 : 10)] };
   const places = data.places;
   const markers = {};      // place → marker
   const firstRef = {};     // place → {day, idx} 처음 등장

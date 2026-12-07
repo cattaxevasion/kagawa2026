@@ -136,10 +136,12 @@ function renderHero(data, routes) {
   const dday = dayN > 0 ? [`D-${dayN}`, '출발까지'] : endN >= 0 ? [`DAY ${1 - dayN}`, '여행 중! 🍜'] : ['FIN', '다녀왔어요 🍜'];
   $('hero').innerHTML = `
     <div class="hero-text">
-      <div class="kicker">2026.12.19 SAT — 12.20 SUN · 1박 2일</div>
-      <div class="brush" lang="ja">${esc(m.titleJa)}</div>
       <h1 aria-label="${esc(m.title)}">${[...m.title].map(c => c === ' ' ? ' ' : `<span class="w">${esc(c)}</span>`).join('')}</h1>
-      <div class="dday"><b>${dday[0]}</b><span>${dday[1]}</span></div>
+      <div class="brush" lang="ja">${esc(m.titleJa)}</div>
+      <div class="hero-when">
+        <div class="dday"><b>${dday[0]}</b><span>${dday[1]}</span></div>
+        <p class="dates"><time datetime="${m.start}">12.19 토</time> – <time datetime="${m.end}">12.20 일</time><span>1박 2일 · 자동차</span></p>
+      </div>
       <div class="stats">
         <div class="stat"><i>🍜</i><b data-count="${udon}">0</b><span>우동집</span></div>
         <div class="stat"><i>🍗</i><b data-count="1">0</b><span>一鶴</span></div>
@@ -173,13 +175,13 @@ export function heroEntrance() {
   const letters = document.querySelectorAll('.hero h1 .w');
   letters.forEach((w, i) => w.animate([
     { opacity: 0, transform: 'translateY(40px) rotate(8deg)' }, { opacity: 1, transform: 'none' }
-  ], { duration: 650, delay: 120 + i * 55, easing: 'cubic-bezier(.2,1.4,.4,1)', fill: 'backwards' }));
-  ['.hero .kicker', '.hero .brush', '.hero .dday', '.hero .stats', '.hero .scrollcue'].forEach((sel, i) =>
+  ], { duration: 650, delay: 120 + i * 55, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+  ['.hero .brush', '.hero .hero-when', '.hero .stats', '.hero .scrollcue'].forEach((sel, i) =>
     document.querySelector(sel)?.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 600, delay: 80 + i * 110, easing: 'ease-out', fill: 'backwards' }));
+      { duration: 600, delay: 80 + i * 110, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
   document.querySelector('.hero-bowl')?.animate([
     { opacity: 0, transform: 'translateY(60px) scale(.8) rotate(-6deg)' }, { opacity: 1, transform: 'none' }
-  ], { duration: 900, delay: 250, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'backwards' });
+  ], { duration: 900, delay: 250, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
   setTimeout(() => document.querySelectorAll('[data-count]').forEach(countUp), 500);
   const seal = $('brandSeal');
   seal.animate([{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'scale(1.25) rotate(-2deg)', offset: .6 }, { transform: 'scale(1) rotate(-6deg)' }],
@@ -231,9 +233,8 @@ function renderTimeline(data, routes) {
     const km = Math.round(legs.filter(l => l && l.mode === 'drive').reduce((a, l) => a + l.dist, 0) / 1000);
     const u = day.stops.filter(s => s.udon).length;
     html += `<header class="day-head reveal" data-day="${day.id}" id="${day.id}">
-      <div class="lbl">DAY ${day.id.slice(1)} · ${esc(day.dateLabel)}</div>
       <h2>${esc(day.title)}</h2>
-      <div class="meta"><span>🍜 우동 ${u}곳</span><span>🚗 약 ${km}km</span><span>📍 ${day.stops.filter(s => s.kind !== 'move').length}곳</span></div>
+      <div class="meta"><span class="when">${day.id.slice(1)}일차 · ${esc(day.dateLabel)}</span><span>🍜 우동 ${u}곳</span><span>🚗 약 ${km}km</span><span>📍 ${day.stops.filter(s => s.kind !== 'move').length}곳</span></div>
       <div class="day-links"><span class="dl-title">구글 지도로 경로 보기</span>${dayRouteLinks(day, P).map((l, i) =>
         `<a href="${l.href}" target="_blank" rel="noopener">${l.walk ? '🚶' : '🚗'} ${esc(l.from)} → ${esc(l.to)}${l.n ? ` <small>경유 ${l.n}</small>` : ''}</a>`).join('')}</div>
     </header>`;
@@ -281,10 +282,10 @@ function renderTimeline(data, routes) {
           ${chk ? `<div class="check ${chk.level}">${chk.level === 'ok' ? '✅' : chk.level === 'warn' ? '⚠️' : '⛔'} ${esc(chk.text)}</div>` : ''}
           ${s.tide && data.tide ? `<div class="tide"><h4>🌊 ${esc(data.tide.date.slice(5).replace('-', '/'))} 물때 (${esc(data.tide.ref)})</h4>${tideSVG(data.tide)}<p class="cap">간조·만조·일몰 시각은 실제 값, 곡선은 그 사이를 이은 추정치예요.</p></div>` : ''}
           <div class="actions">
-            <a class="btn primary" href="${gmaps(p.navq || p.ja, s.walk)}" target="_blank" rel="noopener">🧭 길찾기</a>
-            <a class="btn" href="${gplace(p.navq || p.ja)}" target="_blank" rel="noopener">🗺️ 구글 지도</a>
-            <a class="btn" href="${amaps(p.navq || p.ja, s.walk)}" target="_blank" rel="noopener"> Apple 지도</a>
-            <button class="btn" data-show="${day.id}:${idx}">📍 지도에서 보기</button>
+            <a class="btn primary" href="${gmaps(p.navq || p.ja, s.walk)}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-nav"/></svg>길찾기</a>
+            <a class="btn" href="${gplace(p.navq || p.ja)}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>구글 지도</a>
+            <a class="btn" href="${amaps(p.navq || p.ja, s.walk)}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Apple 지도</a>
+            <button class="btn" data-show="${day.id}:${idx}"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>지도에서 보기</button>
           </div>
         </div>
       </article>`;
@@ -322,9 +323,9 @@ function renderPrep(data) {
 function renderTips(data) {
   $('tips').innerHTML = `
     <div class="sec-head reveal"><h2>팁 & 주의사항</h2><span class="jp">心得</span></div>
-    <div class="tipgrid">${data.tips.map(t => `<div class="tip reveal"><i>${t.icon}</i><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div>`).join('')}</div>
+    <ul class="tiplist">${data.tips.map(t => `<li class="tip reveal"><i aria-hidden="true">${t.icon}</i><div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div></li>`).join('')}</ul>
     <div class="planb reveal"><h3>🅱️ 플랜 B · 원래 후보였던 곳</h3><ul>${data.planB.map(b => `
-      <li><p><b lang="ja">${esc(b.title)}</b>${esc(b.text)}</p>${b.navq ? `<a class="btn" href="${gmaps(b.navq)}" target="_blank" rel="noopener">🧭</a>` : ''}</li>`).join('')}</ul></div>
+      <li><p><b lang="ja">${esc(b.title)}</b>${esc(b.text)}</p>${b.navq ? `<a class="btn icon" href="${gmaps(b.navq)}" target="_blank" rel="noopener" aria-label="${esc(b.title)} 길찾기"><svg class="ic" aria-hidden="true"><use href="#i-nav"/></svg></a>` : ''}</li>`).join('')}</ul></div>
     <p class="reveal" style="font-size:.85rem;color:var(--ink-2);margin-top:20px">🙅 제외: ${data.meta.excluded.map(esc).join(' · ')}</p>`;
 }
 
