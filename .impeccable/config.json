@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T11:05:30.107Z",
+        "reason": "Claude triage: washi-paper background is the site's established udon/ticket world, kept through polish"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T11:05:30.114Z",
+        "reason": "Claude triage: nownext dot marks the genuinely live current-stop bar; the other is MapLibre's unused vendor user-location CSS"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T11:05:30.121Z",
+        "reason": "Claude triage: only match is the 4px no-blur error ring on the wrong-passcode input, a state indicator"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T11:05:30.129Z",
+        "reason": "Claude triage: soft backlight behind the hero udon bowl on a light page, part of the illustration"
+      }
+    ]
+  }
+}
